@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bimbel Ceria Ahe Warujaya | Belajar Jadi Seru Tanpa Drama! ✨</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Playful Heading) & Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#FFD93D',
+                            coral: '#FF6B6B',
+                            mint: '#6BCB77',
+                            sky: '#4D96FF',
+                            purple: '#9B72CF',
+                            cream: '#FFFDF5',
+                            dark: '#1E293B'
+                        }
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px #1E293B',
+                        'brutal-lg': '6px 6px 0px 0px #1E293B',
+                        'brutal-hover': '2px 2px 0px 0px #1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Playful Animations & Utilities */
+        body {
+            background-color: #FFFDF5;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        .blob-bg {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(-2deg); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-delayed 5s ease-in-out infinite 1s;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Neo-brutalist playful button press */
+        .btn-pop {
+            transition: all 0.15s ease;
+        }
+        .btn-pop:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1E293B;
+        }
+        .btn-pop:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #1E293B;
+        }
+
+        /* Glassmorphism Nav */
+        .glass-nav {
+            background: rgba(255, 253, 245, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-yellow selection:text-brand-dark">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3">
+        <nav class="glass-nav max-w-6xl mx-auto rounded-full border-2 border-brand-dark shadow-brutal px-4 sm:px-6 py-2.5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-full bg-brand-yellow border-2 border-brand-dark flex items-center justify-center text-xl shadow-sm group-hover:rotate-12 transition-transform">
+                    🌟
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-brand-dark block">Bimbel Ceria</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-coral block -mt-1">Ahe Warujaya</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-5 lg:gap-6 font-semibold text-sm">
+                <a href="#keunggulan" class="hover:text-brand-coral transition-colors">Kenapa Kami?</a>
+                <a href="#visi-misi" class="hover:text-brand-purple transition-colors">Visi & Misi</a>
+                <a href="#program" class="hover:text-brand-sky transition-colors">Program</a>
+                <a href="#tim-kami" class="hover:text-brand-mint transition-colors">Tim Kami</a>
+                <a href="#testimoni" class="hover:text-brand-coral transition-colors">Kata Ortu</a>
+            </div>
+
+            <!-- CTA Button & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2">
+                <a href="#daftar" class="btn-pop hidden sm:inline-flex items-center gap-2 bg-brand-coral text-white font-display font-semibold text-sm px-5 py-2 rounded-full border-2 border-brand-dark shadow-brutal">
+                    <span>Daftar Trial</span>
+                    <i class="ph-bold ph-sparkle"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden w-10 h-10 rounded-full bg-white border-2 border-brand-dark flex items-center justify-center shadow-sm">
+                    <i class="ph-bold ph-list text-xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-white rounded-3xl border-2 border-brand-dark shadow-brutal-lg p-5 flex flex-col gap-3 font-display font-semibold text-center">
+            <a href="#keunggulan" class="py-2 rounded-xl hover:bg-brand-yellow/30 transition-colors mobile-link">Kenapa Kami?</a>
+            <a href="#visi-misi" class="py-2 rounded-xl hover:bg-brand-purple/20 transition-colors mobile-link">Visi & Misi</a>
+            <a href="#program" class="py-2 rounded-xl hover:bg-brand-sky/20 transition-colors mobile-link">Program Belajar</a>
+            <a href="#tim-kami" class="py-2 rounded-xl hover:bg-brand-mint/20 transition-colors mobile-link">Tim Kami (Owner & Tentor)</a>
+            <a href="#testimoni" class="py-2 rounded-xl hover:bg-brand-yellow/30 transition-colors mobile-link">Kata Ortu</a>
+            <a href="#daftar" class="mt-1 bg-brand-coral text-white py-3 rounded-full border-2 border-brand-dark shadow-brutal mobile-link">Daftar Trial Gratis ✨</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 blob-bg overflow-hidden">
+        <!-- Decorative Blobs -->
+        <div class="absolute top-20 left-4 sm:left-16 w-24 h-24 sm:w-40 sm:h-40 bg-brand-yellow/40 rounded-full blur-2xl -z-10"></div>
+        <div class="absolute bottom-10 right-4 sm:right-20 w-32 h-32 sm:w-56 sm:h-56 bg-brand-sky/30 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Hero Left Content -->
+            <div class="lg:col-span-7 text-center lg:text-left reveal active">
+                <div class="inline-flex items-center gap-2 bg-white border-2 border-brand-dark rounded-full px-4 py-1.5 shadow-brutal mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-mint animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold tracking-wide">Bimbel Calistung & AHE Terfavorit di Warujaya, Cirebon</span>
+                </div>
+
+                <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight mb-6">
+                    Belajar Jadi Seru, <br class="hidden sm:block">
+                    Anak Makin Pinter <br>
+                    <span class="relative inline-block mt-1">
+                        <span class="relative z-10 text-brand-coral">Tanpa Drama!</span>
+                        <span class="absolute bottom-1 left-0 w-full h-3 sm:h-4 bg-brand-yellow -z-0 -rotate-1 rounded-sm"></span>
+                    </span> ✨
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 font-medium max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    Metode <strong class="text-brand-dark">AHE (Anak Hebat)</strong> yang asyik, tutor super ramah & sabar, bikin si kecil cepat lancar baca, tulis, dan hitung sambil bermain!
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#daftar" class="btn-pop w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-yellow text-brand-dark font-display font-bold text-lg px-8 py-4 rounded-full border-2 border-brand-dark shadow-brutal">
+                        <span>Daftar Trial Gratis</span>
+                        <i class="ph-bold ph-rocket-launch text-xl"></i>
+                    </a>
+                    <a href="#program" class="btn-pop w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-brand-dark font-display font-bold text-lg px-8 py-4 rounded-full border-2 border-brand-dark shadow-brutal">
+                        <span>Lihat Program</span>
+                        <i class="ph-bold ph-arrow-down-right text-xl"></i>
+                    </a>
+                </div>
+
+                <!-- Mini Trust Badges -->
+                <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm font-bold text-slate-700">
+                    <div class="flex items-center gap-1.5 bg-brand-yellow/40 px-3 py-1 rounded-full border border-brand-dark">
+                        <i class="ph-fill ph-users-three text-brand-coral text-xl"></i>
+                        <span>180+ Siswa Aktif & Ceria</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-circle text-brand-mint text-xl"></i>
+                        <span>Usia 4 - 12 Tahun</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-circle text-brand-sky text-xl"></i>
+                        <span>Kelas Kecil & Fokus</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-circle text-brand-coral text-xl"></i>
+                        <span>Bebas Stres</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Visual Card -->
+            <div class="lg:col-span-5 relative flex justify-center reveal active">
+                <div class="relative w-full max-w-sm sm:max-w-md">
+                    <!-- Main Card -->
+                    <div class="bg-brand-sky rounded-[2.5rem] border-2 border-brand-dark shadow-brutal-lg p-6 sm:p-8 text-white relative overflow-hidden">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-5 border border-white/40 text-center">
+                            <div class="text-6xl sm:text-7xl mb-3 animate-float inline-block">📚🎨</div>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl mb-1">A-B-C & 1-2-3</h3>
+                            <p class="text-sm font-medium text-blue-50">Belajar seru pakai kartu & permainan interaktif!</p>
+                        </div>
+
+                        <!-- Progress Mockup -->
+                        <div class="mt-5 bg-white text-brand-dark rounded-2xl border-2 border-brand-dark p-4 shadow-sm">
+                            <div class="flex items-center justify-between text-xs font-bold mb-2">
+                                <span>Level Baca Anak Hebat 🚀</span>
+                                <span class="text-brand-coral">Naik Cepat!</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full border border-brand-dark overflow-hidden">
+                                <div class="h-full bg-brand-mint rounded-full w-4/5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Top Right -->
+                    <div class="animate-float-delayed absolute -top-5 -right-2 sm:-right-6 bg-brand-yellow text-brand-dark font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-brand-dark shadow-brutal rotate-6 flex items-center gap-1.5">
+                        <i class="ph-fill ph-star text-brand-coral text-lg"></i>
+                        <span>Favorit Bunda Warujaya!</span>
+                    </div>
+
+                    <!-- Floating Badge Bottom Left -->
+                    <div class="animate-float absolute -bottom-5 -left-2 sm:-left-6 bg-white text-brand-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-brand-dark shadow-brutal -rotate-3 flex items-center gap-2">
+                        <span class="text-2xl">😊</span>
+                        <div class="leading-tight">
+                            <span class="block text-brand-coral">100% Fun</span>
+                            <span class="text-[11px] font-sans text-slate-500">Tanpa Marah-Marah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Section: Kenapa Harus Bimbel Ceria? -->
+    <section id="keunggulan" class="py-16 sm:py-24 px-4 bg-white border-y-2 border-brand-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                <span class="inline-block bg-brand-yellow/40 border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                    Kenapa Harus Kami?
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
+                    Bikin Anak <span class="text-brand-sky">Semangat</span> Tiap Hari!
+                </h2>
+                <p class="text-slate-600 font-medium">
+                    Bukan bimbel kaku yang bikin ngantuk. Di Bimbel Ceria Ahe Warujaya, belajar dirancang sesuai dunia anak-anak.
+                </p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Card 1 (Span 2 on Desktop) -->
+                <div class="md:col-span-2 bg-[#FFF3C4] rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 reveal hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-brand-yellow rounded-2xl border-2 border-brand-dark flex items-center justify-center text-4xl shadow-sm">
+                        🎯
+                    </div>
+                    <div>
+                        <span class="inline-block bg-white border border-brand-dark rounded-full px-3 py-0.5 text-xs font-bold mb-2">Keunggulan #1</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl mb-2">Metode AHE Asyik & Teruji</h3>
+                        <p class="text-slate-700 font-medium leading-relaxed">
+                            Menggunakan modul resmi AHE (Anak Hebat) dengan teknik <strong>Belajar Sambil Bermain</strong>. Anak jadi lebih cepat paham membaca tanpa mengeja panjang yang bikin bingung!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-[#E0F2FE] rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 sm:p-8 reveal hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 bg-brand-sky text-white rounded-2xl border-2 border-brand-dark flex items-center justify-center text-3xl mb-5 shadow-sm">
+                        🤗
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-2">Tutor Ramah & Sabar</h3>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+                        Kakak pengajar yang ceria, telaten, dan paham psikologi anak. Anak nyaman, berani bertanya, dan nggak takut salah.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-[#DCFCE7] rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 sm:p-8 reveal hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 bg-brand-mint text-white rounded-2xl border-2 border-brand-dark flex items-center justify-center text-3xl mb-5 shadow-sm">
+                        🌈
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-2">Suasana Belajar Ceria</h3>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+                        Ruangan bersih, nyaman, penuh warna, dan bikin betah! Dilengkapi reward stiker & pujian positif setiap kali anak berhasil.
+                    </p>
+                </div>
+
+                <!-- Card 4 (Span 2 on Desktop) -->
+                <div class="md:col-span-2 bg-[#FCE7F3] rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 reveal hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-brand-coral text-white rounded-2xl border-2 border-brand-dark flex items-center justify-center text-4xl shadow-sm">
+                        📱
+                    </div>
+                    <div>
+                        <span class="inline-block bg-white border border-brand-dark rounded-full px-3 py-0.5 text-xs font-bold mb-2">Transparan untuk Bunda & Ayah</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl mb-2">Laporan Perkembangan Rutin</h3>
+                        <p class="text-slate-700 font-medium leading-relaxed">
+                            Orang tua selalu update! Setiap perkembangan baca, tulis, dan hitung anak dicatat rapi dan dilaporkan langsung lewat WhatsApp secara berkala.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         BAGIAN BARU 1: VISI & MISI
+         Petunjuk: Edit teks Visi & poin Misi langsung di bawah ini
+         ===================================================== -->
+    <section id="visi-misi" class="py-16 sm:py-24 px-4 bg-[#FFFDF5] blob-bg">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                <span class="inline-block bg-brand-purple/20 border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                    Komitmen Kami
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
+                    Visi & <span class="text-brand-purple">Misi</span> Kami ✨
+                </h2>
+                <p class="text-slate-600 font-medium">
+                    Mimpi besar kami sederhana: setiap anak di Warujaya tumbuh jadi pembelajar yang bahagia dan percaya diri!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                <!-- Kartu Highlight VISI (Ubah teks visi di sini) -->
+                <div class="lg:col-span-5 reveal flex">
+                    <div class="relative w-full rounded-[2.5rem] border-2 border-brand-dark shadow-brutal-lg bg-gradient-to-br from-brand-yellow via-[#FFE66D] to-[#FFD166] p-8 sm:p-10 flex flex-col justify-between overflow-hidden">
+                        <!-- Stiker Dekorasi -->
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-white/40 rounded-full blur-xl"></div>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center gap-2 bg-white border-2 border-brand-dark rounded-full px-4 py-1.5 shadow-sm mb-6 -rotate-2">
+                                <span class="text-lg">🚀</span>
+                                <span class="font-display font-bold text-sm uppercase tracking-wider text-brand-dark">Visi Utama</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl leading-snug text-brand-dark mb-4">
+                                "Menjadi rumah belajar paling ceria dan terpercaya di Warujaya yang melahirkan generasi hebat, cerdas, mandiri, dan cinta belajar sejak dini."
+                            </h3>
+                        </div>
+                        <div class="relative z-10 mt-6 pt-5 border-t-2 border-brand-dark/20 flex items-center justify-between">
+                            <span class="font-display font-bold text-sm text-brand-dark">Bimbel Ceria Ahe Warujaya</span>
+                            <span class="text-2xl animate-float inline-block">🌟</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Daftar MISI (Tambah/ubah poin misi di sini) -->
+                <div class="lg:col-span-7 reveal flex">
+                    <div class="w-full bg-white rounded-[2.5rem] border-2 border-brand-dark shadow-brutal-lg p-6 sm:p-10 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 bg-brand-sky/20 border-2 border-brand-dark rounded-full px-4 py-1.5 w-fit mb-6">
+                            <span class="text-lg">💡</span>
+                            <span class="font-display font-bold text-sm uppercase tracking-wider text-brand-dark">Misi Kami</span>
+                        </div>
+
+                        <ul class="space-y-4 sm:space-y-5">
+                            <!-- Misi 1 -->
+                            <li class="flex items-start gap-4 p-4 rounded-2xl bg-[#FFF3C4]/60 border-2 border-brand-dark/15 hover:border-brand-dark transition-colors">
+                                <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-coral text-white border-2 border-brand-dark flex items-center justify-center text-xl shadow-sm">
+                                    <i class="ph-bold ph-smiley"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-brand-dark">Belajar Menyenangkan Tanpa Tekanan</h4>
+                                    <p class="text-slate-600 text-sm font-medium mt-0.5">Menciptakan suasana kelas yang hangat, penuh permainan edukatif, sehingga anak selalu semangat berangkat les.</p>
+                                </div>
+                            </li>
+
+                            <!-- Misi 2 -->
+                            <li class="flex items-start gap-4 p-4 rounded-2xl bg-[#E0F2FE]/60 border-2 border-brand-dark/15 hover:border-brand-dark transition-colors">
+                                <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-sky text-white border-2 border-brand-dark flex items-center justify-center text-xl shadow-sm">
+                                    <i class="ph-bold ph-sparkle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-brand-dark">Membangun Rasa Percaya Diri Anak</h4>
+                                    <p class="text-slate-600 text-sm font-medium mt-0.5">Memberikan pendampingan sabar, apresiasi, dan pujian positif agar si kecil berani mencoba dan tidak takut salah.</p>
+                                </div>
+                            </li>
+
+                            <!-- Misi 3 -->
+                            <li class="flex items-start gap-4 p-4 rounded-2xl bg-[#DCFCE7]/60 border-2 border-brand-dark/15 hover:border-brand-dark transition-colors">
+                                <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-mint text-white border-2 border-brand-dark flex items-center justify-center text-xl shadow-sm">
+                                    <i class="ph-bold ph-book-open-text"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-brand-dark">Menerapkan Metode AHE yang Terbukti</h4>
+                                    <p class="text-slate-600 text-sm font-medium mt-0.5">Menggunakan kurikulum resmi AHE (Anak Hebat) untuk membantu anak lancar membaca, menulis, dan berhitung lebih cepat.</p>
+                                </div>
+                            </li>
+
+                            <!-- Misi 4 -->
+                            <li class="flex items-start gap-4 p-4 rounded-2xl bg-[#FCE7F3]/60 border-2 border-brand-dark/15 hover:border-brand-dark transition-colors">
+                                <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-purple text-white border-2 border-brand-dark flex items-center justify-center text-xl shadow-sm">
+                                    <i class="ph-bold ph-chat-circle-dots"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-brand-dark">Komunikasi Erat dengan Orang Tua</h4>
+                                    <p class="text-slate-600 text-sm font-medium mt-0.5">Berpartner dengan Ayah & Bunda melalui laporan perkembangan rutin agar progres belajar anak terpantau maksimal.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Belajar Section -->
+    <section id="program" class="py-16 sm:py-24 px-4 bg-white border-t-2 border-brand-dark">
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-brand-purple text-xl shrink-0 mt-0.5"></i>
+                                <span>Bantu Bunda yang sibuk di rumah</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectProgram('Bimbingan PR & Calistung')" class="btn-pop w-full bg-brand-cream text-brand-dark font-display font-bold py-3 rounded-full border-2 border-brand-dark shadow-sm hover:bg-brand-yellow transition-colors">
+                            Tanya & Daftar Kelas Ini →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         BAGIAN BARU 2 & 3: PROFIL OWNER & TIM TENTOR
+         Petunjuk: Ganti nama, foto (URL src), jabatan, dan bio
+         di bawah ini sesuai data asli Bimbel Ceria Ahe Warujaya.
+         ===================================================== -->
+    <section id="tim-kami" class="py-16 sm:py-24 px-4 bg-[#FFFDF5] border-t-2 border-brand-dark blob-bg">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                <span class="inline-block bg-brand-coral/20 border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                    Tim Hebat di Balik Layar
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
+                    Kenalan Sama <span class="text-brand-coral">Owner & Tentor</span> Kami!
+                </h2>
+                <p class="text-slate-600 font-medium">
+                    Kakak-kakak ramah, sabar, dan penuh energi yang siap menemani perjalanan belajar si kecil setiap hari.
+                </p>
+            </div>
+
+            <!-- PROFIL OWNER (SPOTLIGHT CARD) -->
+            <!-- Ganti foto, nama, dan sambutan owner di blok ini -->
+            <div class="bg-white rounded-[2.5rem] border-2 border-brand-dark shadow-brutal-lg p-6 sm:p-10 mb-14 reveal relative overflow-hidden">
+                <!-- Dekorasi sudut -->
+                <div class="absolute top-0 right-0 w-40 h-40 bg-brand-yellow/30 rounded-bl-full -z-0"></div>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Foto / Avatar Owner -->
+                    <div class="md:col-span-4 flex flex-col items-center">
+                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-[2rem] border-2 border-brand-dark shadow-brutal overflow-hidden bg-[#FFF3C4] rotate-1 hover:rotate-0 transition-transform">
+                            <!-- Ganti src dengan foto asli owner -->
+                            <img src="https://placehold.co/400x400/FFD93D/1E293B?text=Foto+Owner" alt="Owner Bimbel Ceria Ahe Warujaya" class="w-full h-full object-cover">
+                        </div>
+                        <div class="mt-4 inline-flex items-center gap-1.5 bg-brand-mint text-white font-display font-bold text-xs px-4 py-1.5 rounded-full border-2 border-brand-dark shadow-sm -rotate-1">
+                            <i class="ph-fill ph-medal text-base"></i>
+                            <span>5+ Tahun • 180+ Siswa Aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Detail Profil Owner -->
+                    <div class="md:col-span-8 text-center md:text-left">
+                        <span class="inline-block bg-brand-yellow border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                            Founder & Owner Bimbel Ceria Ahe Warujaya
+                        </span>
+                        <!-- Ganti Nama Owner di sini -->
+                        <h3 class="font-display font-bold text-3xl sm:text-4xl text-brand-dark mb-4">
+                            Bunda [Nama Owner]
+                        </h3>
+                        <!-- Kutipan / Sambutan Hangat Owner -->
+                        <div class="bg-brand-cream border-2 border-brand-dark rounded-2xl p-5 sm:p-6 relative mb-5">
+                            <span class="absolute -top-4 left-4 text-4xl font-display text-brand-coral leading-none">“</span>
+                            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed italic">
+                                Halo Ayah, Bunda, dan adik-adik hebat! Kami percaya setiap anak itu unik dan punya potensi luar biasa. Di Bimbel Ceria Ahe Warujaya, tugas kami bukan cuma mengajari baca, tulis, dan hitung, tapi membuat anak jatuh cinta dengan proses belajar itu sendiri. Yuk tumbuh bersama kami dengan penuh tawa!
+                            </p>
+                        </div>
+                        <!-- Mini Tags Owner -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                            <span class="bg-[#FFF3C4] border border-brand-dark text-brand-dark text-xs font-bold px-3.5 py-1.5 rounded-full">🌟 180+ Siswa Aktif & Ceria</span>
+                            <span class="bg-[#E0F2FE] border border-brand-dark text-brand-dark text-xs font-bold px-3.5 py-1.5 rounded-full">🎓 Praktisi Pendidikan Anak</span>
+                            <span class="bg-[#FCE7F3] border border-brand-dark text-brand-dark text-xs font-bold px-3.5 py-1.5 rounded-full">❤️ Ramah & Penyayang</span>
+                            <span class="bg-[#DCFCE7] border border-brand-dark text-brand-dark text-xs font-bold px-3.5 py-1.5 rounded-full">✨ Trainer Metode AHE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-HEADER PROFIL TENTOR -->
+            <div class="text-center mb-8 reveal">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-brand-dark">
+                    Tim 8 Tentor <span class="text-brand-sky">Ceria & Sabar</span> Kami 🤗
+                </h3>
+                <p class="text-slate-600 font-medium text-sm sm:text-base mt-2">
+                    Siap mendampingi <strong class="text-brand-coral">180+ siswa aktif</strong> belajar seru setiap hari!
+                </p>
+            </div>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <span class="bg-[#F3E8FF] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Energik</span>
+                        <span class="bg-[#E0F2FE] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Asyik</span>
+                    </div>
+                </div>
+
+                <!-- Tentor 5: Kak Nisa -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-5 flex flex-col items-center text-center reveal hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-28 h-28 rounded-full border-2 border-brand-dark overflow-hidden bg-[#FFEDD5] mb-4 shadow-sm">
+                        <img src="https://placehold.co/300x300/FB923C/FFFFFF?text=Kak+Nisa" alt="Kak Nisa" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-brand-dark">Kak Nisa</h4>
+                    <span class="text-xs font-bold text-orange-500 uppercase tracking-wide mt-0.5 mb-3">English for Kids</span>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed mb-4 flex-1">
+                        Mengenalkan kosakata bahasa Inggris sehari-hari lewat lagu, tebak gambar, dan obrolan santai.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <span class="bg-[#FFEDD5] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Seru</span>
+                        <span class="bg-[#FFF3C4] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Interaktif</span>
+                    </div>
+                </div>
+
+                <!-- Tentor 6: Kak Fajar -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-5 flex flex-col items-center text-center reveal hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-28 h-28 rounded-full border-2 border-brand-dark overflow-hidden bg-[#CCFBF1] mb-4 shadow-sm">
+                        <img src="https://placehold.co/300x300/14B8A6/FFFFFF?text=Kak+Fajar" alt="Kak Fajar" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-brand-dark">Kak Fajar</h4>
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-wide mt-0.5 mb-3">AHE Berhitung / ASE</span>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed mb-4 flex-1">
+                        Bikin logika berhitung jadi gampang dipahami dengan permainan kartu angka dan tantangan bintang.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <span class="bg-[#CCFBF1] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Cekatan</span>
+                        <span class="bg-[#E0F2FE] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Humoris</span>
+                    </div>
+                </div>
+
+                <!-- Tentor 7: Kak Maya -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-5 flex flex-col items-center text-center reveal hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-28 h-28 rounded-full border-2 border-brand-dark overflow-hidden bg-[#FFE4E6] mb-4 shadow-sm">
+                        <img src="https://placehold.co/300x300/F43F5E/FFFFFF?text=Kak+Maya" alt="Kak Maya" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-brand-dark">Kak Maya</h4>
+                    <span class="text-xs font-bold text-rose-500 uppercase tracking-wide mt-0.5 mb-3">Baca AHE & Tulis Rapi</span>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed mb-4 flex-1">
+                        Sangat telaten melatih motorik halus dan kerapian tulisan tangan adik-adik usia TK dan awal SD.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <span class="bg-[#FFE4E6] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Teliti</span>
+                        <span class="bg-[#DCFCE7] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Lembut</span>
+                    </div>
+                </div>
+
+                <!-- Tentor 8: Kak Bima -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-5 flex flex-col items-center text-center reveal hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-28 h-28 rounded-full border-2 border-brand-dark overflow-hidden bg-[#E0E7FF] mb-4 shadow-sm">
+                        <img src="https://placehold.co/300x300/6366F1/FFFFFF?text=Kak+Bima" alt="Kak Bima" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-brand-dark">Kak Bima</h4>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wide mt-0.5 mb-3">Calistung & Bimbingan PR</span>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed mb-4 flex-1">
+                        Selalu siap jadi teman belajar yang asyik saat mengerjakan PR sekolah supaya anak makin percaya diri.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <span class="bg-[#E0E7FF] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Suportif</span>
+                        <span class="bg-[#FFF3C4] border border-brand-dark text-[11px] font-bold px-2.5 py-1 rounded-full">Ceria</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Orang Tua -->
+    <section id="testimoni" class="py-16 sm:py-24 px-4 bg-[#FFFDF5] border-t-2 border-brand-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block bg-brand-purple/20 border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                    Testimoni Asli
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl">
+                    Kata <span class="text-brand-purple">Bunda & Ayah</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testi 1 -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 reveal">
+                    <div class="flex text-brand-yellow text-lg mb-3">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base mb-5 leading-relaxed">
+                        "Alhamdulillah, baru 3 bulan ikut AHE di Warujaya, anakku yang tadinya malas baca sekarang malah sering minta berangkat les duluan. Gurunya sabar banget!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-coral text-white font-display font-bold flex items-center justify-center border-2 border-brand-dark">R</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm">Bunda Rina</h4>
+                            <p class="text-xs text-slate-500 font-semibold">Orang tua Daffa (6 thn)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 reveal">
+                    <div class="flex text-brand-yellow text-lg mb-3">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base mb-5 leading-relaxed">
+                        "Suka banget karena ada laporan perkembangan ke WA. Jadi aku tahu anakku sudah sampai level berapa dan apa yang perlu dilatih di rumah. Recommended!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-sky text-white font-display font-bold flex items-center justify-center border-2 border-brand-dark">S</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm">Bunda Sari</h4>
+                            <p class="text-xs text-slate-500 font-semibold">Orang tua Nayla (7 thn)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="bg-white rounded-[2rem] border-2 border-brand-dark shadow-brutal p-6 reveal">
+                    <div class="flex text-brand-yellow text-lg mb-3">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base mb-5 leading-relaxed">
+                        "Awalnya anakku selalu drama tiap disuruh ngerjain PR matematika. Sejak ikut bimbingan PR & AHE Berhitung di sini, jadi jauh lebih tenang dan nilainya naik."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-mint text-white font-display font-bold flex items-center justify-center border-2 border-brand-dark">D</div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm">Bunda Dewi</h4>
+                            <p class="text-xs text-slate-500 font-semibold">Orang tua Arka (9 thn)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Pendaftaran Trial / Konsultasi WhatsApp -->
+    <section id="daftar" class="py-16 sm:py-24 px-4 bg-brand-yellow border-t-2 border-brand-dark relative overflow-hidden">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="bg-white rounded-[2.5rem] border-2 border-brand-dark shadow-brutal-lg p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="inline-block bg-brand-coral text-white border-2 border-brand-dark rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+                        Kuota Terbatas!
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl mb-3">
+                        Yuk Daftar <span class="text-brand-coral">Trial Gratis</span> Sekarang!
+                    </h2>
+                    <p class="text-slate-600 font-medium text-sm sm:text-base">
+                        Isi formulir singkat di bawah ini untuk booking jadwal trial atau konsultasi langsung dengan admin kami via WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Form -->
+                <form id="registration-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="parentName" class="block font-display font-bold text-sm mb-1.5">Nama Bunda / Ayah <span class="text-brand-coral">*</span></label>
+                            <input type="text" id="parentName" placeholder="Contoh: Bunda Rina" required
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-brand-dark bg-brand-cream focus:outline-none focus:ring-2 focus:ring-brand-sky font-medium">
+                        </div>
+                        <div>
+                            <label for="childName" class="block font-display font-bold text-sm mb-1.5">Nama Panggilan Anak <span class="text-brand-coral">*</span></label>
+                            <input type="text" id="childName" placeholder="Contoh: Daffa" required
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-brand-dark bg-brand-cream focus:outline-none focus:ring-2 focus:ring-brand-sky font-medium">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="childAge" class="block font-display font-bold text-sm mb-1.5">Usia Anak (Tahun) <span class="text-brand-coral">*</span></label>
+                            <input type="number" id="childAge" min="3" max="13" placeholder="Contoh: 6" required
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-brand-dark bg-brand-cream focus:outline-none focus:ring-2 focus:ring-brand-sky font-medium">
+                        </div>
+                        <div>
+                            <label for="programSelect" class="block font-display font-bold text-sm mb-1.5">Pilih Program <span class="text-brand-coral">*</span></label>
+                            <select id="programSelect" required
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-brand-dark bg-brand-cream focus:outline-none focus:ring-2 focus:ring-brand-sky font-medium">
+                                <option value="AHE Membaca">AHE Membaca (Calistung)</option>
+                                <option value="AHE Berhitung / ASIK">AHE Berhitung / ASIK</option>
+                                <option value="Bimbingan PR & Calistung">Bimbingan PR & Calistung</option>
+                                <option value="Konsultasi Dulu">Belum yakin, mau konsultasi dulu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="parentWa" class="block font-display font-bold text-sm mb-1.5">Nomor WhatsApp Aktif <span class="text-brand-coral">*</span></label>
+                        <input type="tel" id="parentWa" placeholder="Contoh: 081234567890" required
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-brand-dark bg-brand-cream focus:outline-none focus:ring-2 focus:ring-brand-sky font-medium">
+                    </div>
+
+                    <!-- Error Message Box (Replaces alert) -->
+                    <div id="form-error" class="hidden bg-rose-100 border-2 border-brand-coral text-rose-800 rounded-2xl p-3.5 text-sm font-semibold flex items-center gap-2">
+                        <i class="ph-fill ph-warning-circle text-xl"></i>
+                        <span id="form-error-text">Mohon lengkapi semua data dengan benar.</span>
+                    </div>
+
+                    <!-- Success Message Box -->
+                    <div id="form-success" class="hidden bg-emerald-100 border-2 border-brand-mint text-emerald-900 rounded-2xl p-5 text-center space-y-3">
+                        <div class="text-3xl">🎉</div>
+                        <p class="font-display font-bold text-lg">Yeay! Data Berhasil Disiapkan!</p>
+                        <p class="text-sm font-medium">Klik tombol di bawah untuk langsung terhubung ke WhatsApp Admin Bimbel Ceria Ahe Warujaya.</p>
+                        <a id="wa-redirect-btn" href="#" target="_blank" rel="noopener noreferrer"
+                            class="btn-pop inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-display font-bold px-6 py-3 rounded-full border-2 border-brand-dark shadow-brutal">
+                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                            <span>Kirim ke WhatsApp Sekarang</span>
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-pop w-full bg-brand-coral text-white font-display font-bold text-lg py-4 rounded-full border-2 border-brand-dark shadow-brutal flex items-center justify-center gap-2">
+                        <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                        <span>Daftar Trial via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-10 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-700">
+            <!-- Brand Info -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-brand-yellow text-brand-dark flex items-center justify-center text-xl">
+                        🌟
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl leading-none">Bimbel Ceria</h3>
+                        <span class="text-xs font-bold text-brand-yellow uppercase tracking-wider">Ahe Warujaya</span>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                    Bimbingan belajar baca, tulis, dan hitung (AHE) dengan suasana ceria untuk anak-anak di Warujaya, Cirebon. Belajar jadi seru tanpa drama!
+                </p>
+                <!-- Social Media -->
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                        class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-coral flex items-center justify-center text-xl transition-colors">
+                        <i class="ph-bold ph-instagram-logo"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                        class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-sky flex items-center justify-center text-xl transition-colors">
+                        <i class="ph-bold ph-tiktok-logo"></i>
+                    </a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                        class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-mint flex items-center justify-center text-xl transition-colors">
+                        <i class="ph-bold ph-whatsapp-logo"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lokasi -->
+            <div>
+                <h4 class="font-display font-bold text-lg mb-4 text-brand-yellow">Lokasi Kami</h4>
+                <div class="space-y-3 text-slate-300 text-sm">
+                    <p class="flex items-start gap-2.5">
+                        <i class="ph-fill ph-map-pin text-brand-coral text-xl shrink-0"></i>
+                        <span>Desa Warujaya, Kec. Depok, Kabupaten Cirebon, Jawa Barat</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-phone text-brand-mint text-xl shrink-0"></i>
+                        <span>0812-3456-7890 (Admin WhatsApp)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Jam Operasional -->
+            <div>
+                <h4 class="font-display font-bold text-lg mb-4 text-brand-sky">Jam Operasional</h4>
+                <ul class="space-y-2.5 text-slate-300 text-sm">
+                    <li class="flex justify-between">
+                        <span>Senin - Jumat</span>
+                        <span class="font-bold text-white">13.00 - 17.00 WIB</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Sabtu</span>
+                        <span class="font-bold text-white">09.00 - 12.00 WIB</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Minggu / Hari Libur</span>
+                        <span class="text-brand-coral font-bold">Tutup</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto pt-6 text-center text-slate-500 text-xs sm:text-sm font-medium">
+            &copy; 2026 Bimbel Ceria Ahe Warujaya. Dibuat dengan penuh semangat ✨
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Helper to pre-select program & scroll to form
+        function selectProgram(programName) {
+            const selectEl = document.getElementById('programSelect');
+            selectEl.value = programName;
+            document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 4. Form Validation & WhatsApp Link Generator
+        const form = document.getElementById('registration-form');
+        const errorBox = document.getElementById('form-error');
+        const errorText = document.getElementById('form-error-text');
+        const successBox = document.getElementById('form-success');
+        const waRedirectBtn = document.getElementById('wa-redirect-btn');
+
+        // Nomor WhatsApp Admin (ganti dengan nomor asli bimbel)
+        const ADMIN_WA_NUMBER = '6281234567890';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const parentName = document.getElementById('parentName').value.trim();
+            const childName = document.getElementById('childName').value.trim();
+            const childAge = document.getElementById('childAge').value.trim();
+            const program = document.getElementById('programSelect').value;
+            const parentWa = document.getElementById('parentWa').value.trim();
+
+            // Reset notifications
+            errorBox.classList.add('hidden');
+            successBox.classList.add('hidden');
+
+            // Basic validation
+            if (!parentName || !childName || !childAge || !parentWa) {
+                errorText.textContent = 'Mohon lengkapi semua kolom yang wajib diisi ya Bunda/Ayah.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            if (isNaN(childAge) || childAge < 3 || childAge > 13) {
+                errorText.textContent = 'Usia anak sebaiknya antara 3 hingga 13 tahun.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const cleanedWa = parentWa.replace(/[^0-9]/g, '');
+            if (cleanedWa.length < 9) {
+                errorText.textContent = 'Nomor WhatsApp tidak valid. Contoh: 081234567890';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Build WhatsApp Message
+            const message = `Halo Admin Bimbel Ceria Ahe Warujaya! ✨\n\nSaya mau daftar *Trial Gratis / Konsultasi*:\n- Nama Ortu: ${parentName}\n- Nama Anak: ${childName}\n- Usia: ${childAge} tahun\n- Program: ${program}\n- No. WA: ${parentWa}\n\nMohon info jadwal yang tersedia ya. Terima kasih! 😊`;
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            // Show Success UI & Set Link
+            waRedirectBtn.href = waUrl;
+            successBox.classList.remove('hidden');
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+</html>
